@@ -273,7 +273,6 @@ body.playing .eq i{animation:eq var(--d) ease-in-out infinite alternate}
             <button type="button" id="im" aria-label="Quitar una persona">−</button>
             <output id="iv" aria-live="polite">2</output>
             <button type="button" id="ip" aria-label="Agregar una persona">+</button>
-            <small>máx. 10</small>
           </div>
         </div>
         <button class="btn fill go" type="submit" id="go">Confirmar por WhatsApp</button>
@@ -475,7 +474,7 @@ const WHATSAPP='50234837421';
 
 const $=id=>document.getElementById(id);
 let n=2;
-const set=v=>{n=Math.min(10,Math.max(1,v));$('iv').textContent=n};
+const set=v=>{n=Math.max(1,v);$('iv').textContent=n};
 $('im').addEventListener('click',()=>set(n-1));
 $('ip').addEventListener('click',()=>set(n+1));
 const campos=[['fn','tu nombre'],['fa','tu apellido'],['fh','el número de casa']];
