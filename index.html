@@ -266,10 +266,7 @@ body.playing .eq i{animation:eq var(--d) ease-in-out infinite alternate}
           <div class="fld"><label for="fn">Nombre</label><input id="fn" autocomplete="given-name" maxlength="50" required></div>
           <div class="fld"><label for="fa">Apellido</label><input id="fa" autocomplete="family-name" maxlength="50" required></div>
         </div>
-        <div class="two">
-          <div class="fld"><label for="fc">Nombre de la casa</label><input id="fc" maxlength="50" required></div>
-          <div class="fld"><label for="fh">Número de casa</label><input id="fh" maxlength="15" required></div>
-        </div>
+        <div class="fld"><label for="fh">Número de casa</label><input id="fh" maxlength="15" required></div>
         <div class="fld">
           <span class="lb" id="lbi">Personas que asistirán, contándote a ti</span>
           <div class="stp" role="group" aria-labelledby="lbi">
@@ -481,7 +478,7 @@ let n=2;
 const set=v=>{n=Math.min(10,Math.max(1,v));$('iv').textContent=n};
 $('im').addEventListener('click',()=>set(n-1));
 $('ip').addEventListener('click',()=>set(n+1));
-const campos=[['fn','tu nombre'],['fa','tu apellido'],['fc','el nombre de la casa'],['fh','el número de casa']];
+const campos=[['fn','tu nombre'],['fa','tu apellido'],['fh','el número de casa']];
 const msg=t=>{$('rst').textContent=t};
 
 $('rf').addEventListener('submit',e=>{
@@ -491,12 +488,12 @@ $('rf').addEventListener('submit',e=>{
     if(!$(id).value.trim()){$(id).setAttribute('aria-invalid','true');$(id).focus();msg('Escribe '+txt+', por favor.');return}
   }
   msg('');
-  const d={nombre:$('fn').value.trim(),apellido:$('fa').value.trim(),casa:$('fc').value.trim(),num:$('fh').value.trim()};
+  const d={nombre:$('fn').value.trim(),apellido:$('fa').value.trim(),num:$('fh').value.trim()};
   const texto=[
     '*Confirmación · Cena de Fin de Año 2026*',
     '',
     'Nombre: '+d.nombre+' '+d.apellido,
-    'Casa: '+d.casa+' '+d.num,
+    'Casa: '+d.num,
     'Personas: '+n
   ].join('\n');
   const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(texto);
@@ -504,7 +501,7 @@ $('rf').addEventListener('submit',e=>{
   $('grt').textContent='¡Gracias, '+d.nombre+'!';
   const m=$('grm');m.textContent='';
   const b=t=>{const x=document.createElement('b');x.textContent=t;return x};
-  m.append('Se abrió WhatsApp con tu confirmación de ',b(n+(n===1?' persona':' personas')),' para la casa ',b(d.casa+' '+d.num),'. Solo presiona ',b('Enviar'),'.');
+  m.append('Se abrió WhatsApp con tu confirmación de ',b(n+(n===1?' persona':' personas')),' para la casa ',b(d.num),'. Solo presiona ',b('Enviar'),'.');
   $('rf').style.display='none';$('gr').classList.add('on');
   try{window.open(url,'_blank','noopener')}catch(_){}
 });
